@@ -1,0 +1,9 @@
+# Normaliza as quebras de linha: LF no repositório, conversão automática no checkout.
+* text=auto eol=lf
+
+# Arquivos binários — nunca converter.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.ico binary

@@ -1,0 +1,527 @@
+<title>Prévia DarcTem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: landing de página única, faixas alternadas branco / azul gelo / azul noite.
+     Tipografia: Sora (títulos) + Inter (texto). Ícones de traço estilo Lucide via <svg><use>. */
+  :root{
+    --azul-noite:#00253F;
+    --ciano:#00ACD3;
+    --ciano-escuro:#0092b5;
+    --azul-medio:#0077A8;
+    --preto-grafite:#1A1A1A;
+    --grafite:#2D2D2D;
+    --branco:#FFFFFF;
+    --azul-gelo:#E6F7FB;
+    --cinza-texto:#53606b;
+    --cinza-borda:#e4ebf0;
+    --cinza-suave:#f6f9fb;
+
+    --bg:var(--branco);
+    --fg:var(--grafite);
+    --radius:16px;
+    --radius-sm:11px;
+    --shadow:0 1px 2px rgba(0,37,63,.04),0 12px 28px rgba(0,37,63,.06);
+    --shadow-hover:0 1px 2px rgba(0,37,63,.05),0 22px 48px rgba(0,37,63,.13);
+    --ff-titulo:"Sora",system-ui,-apple-system,sans-serif;
+    --ff-texto:"Inter",system-ui,-apple-system,sans-serif;
+    color-scheme:light;
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--ff-texto);line-height:1.65;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  h1,h2,h3,h4,h5{font-family:var(--ff-titulo);color:var(--azul-noite);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;margin:0;font-weight:700}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+
+  /* ícones */
+  svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+  section{padding-block:84px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-titulo);font-weight:600;letter-spacing:.02em;font-size:.78rem;color:var(--azul-medio);text-transform:none}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--ciano)}
+  .sec-title{font-weight:700;font-size:clamp(1.75rem,3.8vw,2.55rem);margin-top:14px}
+  .sec-intro{color:var(--cinza-texto);max-width:58ch;margin-top:16px;font-size:1.05rem}
+
+  /* placeholder de imagem */
+  .ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(135deg,#eef6f9,#e2eef3);border:1px solid var(--cinza-borda);color:var(--azul-medio);
+    font-family:var(--ff-titulo);font-weight:600;font-size:.8rem;border-radius:var(--radius);padding:20px;overflow:hidden}
+  .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,119,168,.04) 0 14px,transparent 14px 28px)}
+  .ph .ph-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:84%}
+  .ph svg{width:30px;height:30px;stroke:var(--azul-medio);opacity:.7}
+  .ph small{display:block;font-family:var(--ff-texto);font-weight:500;opacity:.72;margin-top:2px;font-size:.72rem;line-height:1.4}
+
+  /* botões */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--ff-titulo);font-weight:600;
+    padding:13px 24px;border-radius:12px;cursor:pointer;border:1.5px solid transparent;transition:all .22s ease-out;font-size:.93rem;letter-spacing:-.01em}
+  .btn svg.ic{width:18px;height:18px}
+  .btn-cta{background:var(--ciano);color:#002334;box-shadow:0 8px 18px rgba(0,172,211,.25)}
+  .btn-cta:hover{background:var(--ciano-escuro);color:#fff;transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,172,211,.32)}
+  .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+  .btn-dark{background:var(--azul-noite);color:#fff}
+  .btn-dark:hover{background:#013a5c;transform:translateY(-2px)}
+
+  /* NAVBAR */
+  header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--cinza-borda)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--ciano),var(--azul-medio));
+    display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,119,168,.3)}
+  .brand .logo svg{width:24px;height:24px;stroke:#fff;stroke-width:2}
+  .brand b{font-family:var(--ff-titulo);font-weight:800;color:var(--azul-noite);font-size:1.18rem;letter-spacing:-.03em;line-height:1}
+  .brand b i{color:var(--ciano);font-style:normal}
+  .brand small{display:block;font-family:var(--ff-texto);font-weight:600;font-size:.58rem;letter-spacing:.18em;color:var(--azul-medio);text-transform:uppercase;margin-top:3px}
+  nav.links{display:flex;align-items:center;gap:30px}
+  nav.links a{font-family:var(--ff-titulo);font-weight:500;font-size:.92rem;color:var(--grafite);transition:color .2s;position:relative}
+  nav.links a:hover{color:var(--azul-medio)}
+  .nav-cta{display:inline-flex}
+  .burger{display:none;border:0;background:transparent;cursor:pointer;padding:8px;color:var(--azul-noite)}
+  .mobile-menu{display:none;flex-direction:column;gap:2px;padding:8px 0 20px;border-top:1px solid var(--cinza-borda)}
+  .mobile-menu a{font-family:var(--ff-titulo);font-weight:500;padding:13px 4px;border-bottom:1px solid var(--cinza-suave)}
+  @media(max-width:880px){nav.links,.nav-cta{display:none}.burger{display:inline-flex}.mobile-menu.open{display:flex}}
+
+  /* HERO */
+  .hero{position:relative;background:
+      radial-gradient(1000px 480px at 82% -5%,rgba(0,172,211,.3),transparent 58%),
+      linear-gradient(158deg,#00253F 0%,#002e4b 52%,#013a5c 100%);
+    color:#fff;overflow:hidden;
+    margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 74px);padding-bottom:78px}
+  .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 42px);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .hero .tag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    padding:8px 16px;border-radius:999px;font-family:var(--ff-titulo);font-weight:500;font-size:.82rem;margin-bottom:24px;color:#fff}
+  .hero .tag svg{width:17px;height:17px;stroke:#fff}
+  .hero h1{color:#fff;font-weight:800;font-size:clamp(2.2rem,5.2vw,3.5rem);letter-spacing:-.035em;line-height:1.05}
+  .hero h1 em{color:var(--ciano);font-style:normal}
+  .hero .sub{color:#eaf3f7;font-size:1.13rem;margin-top:22px;max-width:46ch;letter-spacing:-.01em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+  .hero .btn-cta{background:var(--azul-medio);color:#fff}
+  .hero .btn-cta:hover{background:#008ab0;color:#fff}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:38px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+  .hero-meta div{display:flex;align-items:center;gap:9px;font-size:.9rem;color:#fff;font-weight:500}
+  .hero-meta svg{width:18px;height:18px;stroke:#fff}
+  .hero-photo{aspect-ratio:4/4.5;min-height:360px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero-photo{order:-1;aspect-ratio:16/11;min-height:220px}}
+
+  /* DIFERENCIAIS */
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:46px;background:var(--cinza-borda);border:1px solid var(--cinza-borda);border-radius:var(--radius);overflow:hidden}
+  .feat{background:var(--branco);padding:30px 26px;transition:background .22s ease-out}
+  .feat:hover{background:var(--cinza-suave)}
+  .feat .ic-wrap{width:46px;height:46px;border-radius:12px;background:var(--azul-gelo);display:grid;place-items:center;margin-bottom:18px;color:var(--azul-medio)}
+  .feat h3{font-size:1.04rem;font-weight:600}
+  .feat p{color:var(--cinza-texto);font-size:.92rem;margin-top:8px;letter-spacing:-.005em}
+  @media(max-width:880px){.feats{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.feats{grid-template-columns:1fr}}
+
+  /* SOBRE */
+  .sobre{background:var(--cinza-suave)}
+  .sobre-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+  .sobre-photo{aspect-ratio:4/4.7;min-height:380px}
+  .mvv{display:grid;gap:12px;margin-top:28px}
+  .mvv .card{background:#fff;border-radius:var(--radius-sm);padding:20px 22px;border:1px solid var(--cinza-borda);display:flex;gap:16px;align-items:flex-start}
+  .mvv .card .ic-wrap{width:40px;height:40px;flex:none;border-radius:10px;background:var(--azul-gelo);display:grid;place-items:center;color:var(--azul-medio)}
+  .mvv .card .ic-wrap svg{width:20px;height:20px}
+  .mvv .card h4{font-size:1rem;font-weight:600;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .mvv .card p{color:var(--cinza-texto);font-size:.9rem;margin-top:4px}
+  .preencher{display:inline-flex;align-items:center;font-family:var(--ff-texto);font-weight:600;font-size:.6rem;letter-spacing:.06em;
+    background:#fff6d6;color:#8a6d00;border:1px solid #ecd98a;border-radius:5px;padding:2px 7px}
+  @media(max-width:880px){.sobre-grid{grid-template-columns:1fr;gap:32px}.sobre-photo{min-height:280px;aspect-ratio:16/12}}
+
+  /* SERVIÇOS */
+  .serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .serv{background:#fff;border:1px solid var(--cinza-borda);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:all .25s ease-out}
+  .serv:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#cfe4ec}
+  .serv .serv-img{aspect-ratio:16/10;position:relative}
+  .serv .serv-img .ph{border-radius:0;border:0;border-bottom:1px solid var(--cinza-borda);height:100%}
+  .serv .serv-ic{position:absolute;left:18px;bottom:-22px;width:48px;height:48px;border-radius:13px;background:#fff;border:1px solid var(--cinza-borda);
+    display:grid;place-items:center;color:var(--azul-medio);box-shadow:var(--shadow);z-index:2}
+  .serv-body{padding:34px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .serv-body h3{font-size:1.16rem;font-weight:600}
+  .serv-body p{color:var(--cinza-texto);font-size:.92rem}
+  .serv ul{margin:4px 0 0;padding:0;list-style:none;color:var(--cinza-texto);font-size:.88rem;display:grid;gap:7px}
+  .serv ul li{display:flex;align-items:center;gap:9px}
+  .serv ul li svg{width:16px;height:16px;stroke:var(--ciano);stroke-width:2.2}
+  .serv .serv-foot{margin-top:auto;padding-top:10px}
+  .serv .wa-link{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-titulo);font-weight:600;color:var(--azul-medio);font-size:.9rem;transition:gap .2s}
+  .serv .wa-link:hover{color:var(--ciano);gap:11px}
+  .serv .wa-link svg{width:16px;height:16px}
+  @media(max-width:880px){.serv-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.serv-grid{grid-template-columns:1fr}}
+
+  /* AVALIAÇÕES */
+  .aval{background:var(--azul-noite);color:#fff;position:relative;overflow:hidden}
+  .aval::before{content:"";position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(0,172,211,.18),transparent 70%)}
+  .aval .sec-title{color:#fff}
+  .aval .eyebrow{color:#7fd4e8}
+  .aval .eyebrow::before{background:var(--ciano)}
+  .carousel{margin-top:44px;position:relative}
+  .track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .depo{scroll-snap-align:start;flex:0 0 clamp(280px,80%,402px);background:#fff;color:var(--grafite);border-radius:var(--radius);
+    padding:30px;display:flex;flex-direction:column;gap:15px}
+  .depo .quote{color:var(--ciano);opacity:.3}
+  .depo .quote svg{width:34px;height:34px;stroke-width:1.5}
+  .stars{display:flex;gap:3px}
+  .stars svg{width:17px;height:17px;fill:#ffb400;stroke:#ffb400}
+  .depo .txt{color:var(--cinza-texto);font-size:.96rem;letter-spacing:-.005em}
+  .depo .txt.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .depo .mais{align-self:flex-start;background:none;border:0;cursor:pointer;color:var(--azul-medio);
+    font-family:var(--ff-titulo);font-weight:600;font-size:.85rem;padding:0}
+  .depo .mais:hover{color:var(--ciano)}
+  .depo .who{display:flex;align-items:center;gap:13px;margin-top:auto;padding-top:6px;border-top:1px solid var(--cinza-suave)}
+  .depo .who .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,var(--ciano),var(--azul-medio));
+    display:grid;place-items:center;color:#fff;font-family:var(--ff-titulo);font-weight:700;font-size:1.05rem}
+  .depo .who b{font-family:var(--ff-titulo);color:var(--azul-noite);font-size:1rem;font-weight:600}
+  .depo .who small{color:#92a0aa;font-size:.78rem}
+  .car-ctrl{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;position:relative}
+  .car-ctrl button{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;
+    cursor:pointer;display:grid;place-items:center;transition:all .2s}
+  .car-ctrl button:hover{background:var(--ciano);border-color:var(--ciano);color:#002334}
+  .car-ctrl button svg{width:20px;height:20px}
+
+  /* CONTATO */
+  .contato-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;margin-top:46px;align-items:stretch}
+  .contato-info{display:grid;gap:8px}
+  .info-item{display:flex;gap:15px;align-items:flex-start;padding:16px;border-radius:var(--radius-sm);transition:background .2s}
+  .info-item:hover{background:var(--cinza-suave)}
+  .info-item .ic-wrap{width:46px;height:46px;flex:none;border-radius:12px;background:var(--azul-gelo);display:grid;place-items:center;color:var(--azul-medio)}
+  .info-item h4{font-size:1rem;font-weight:600}
+  .info-item p{color:var(--cinza-texto);font-size:.93rem;margin-top:3px}
+  .wa-box{background:linear-gradient(150deg,var(--azul-noite),#013a5c);color:#fff;border-radius:var(--radius);padding:28px;margin-top:10px}
+  .wa-box h4{color:#fff;font-weight:600}
+  .wa-box p{color:#b9d6e4;font-size:.92rem;margin:8px 0 20px}
+  form{background:#fff;border:1px solid var(--cinza-borda);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);display:grid;gap:17px}
+  .field{display:grid;gap:7px}
+  .field label{font-family:var(--ff-titulo);font-weight:500;font-size:.85rem;color:var(--azul-noite)}
+  .field input,.field select,.field textarea{font-family:var(--ff-texto);font-size:.95rem;padding:12px 14px;border:1px solid var(--cinza-borda);
+    border-radius:10px;background:#fcfeff;color:var(--grafite);width:100%;transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ciano);box-shadow:0 0 0 3px rgba(0,172,211,.14)}
+  .field textarea{resize:vertical;min-height:98px}
+  .form-note{font-size:.78rem;color:#92a0aa}
+  @media(max-width:880px){.contato-grid{grid-template-columns:1fr;gap:32px}}
+
+  /* FOOTER */
+  footer{background:var(--preto-grafite);color:#c7cdd3;padding-block:52px 28px}
+  footer .brand b,footer .brand small{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:38px}
+  footer h5{font-family:var(--ff-titulo);color:#fff;font-size:.95rem;font-weight:600;margin:0 0 15px}
+  footer .fcol a,footer .fcol p{color:#9aa4ad;font-size:.9rem;display:flex;align-items:center;gap:9px;padding:4px 0}
+  footer .fcol a:hover{color:var(--ciano)}
+  footer .fcol svg{width:16px;height:16px;stroke:#7d858c}
+  footer .lead{color:#9aa4ad;font-size:.9rem;margin-top:14px;max-width:34ch;display:block}
+  .foot-bottom{border-top:1px solid #343434;margin-top:38px;padding-top:22px;text-align:center;color:#7d858c;font-size:.82rem}
+
+  /* FLUTUANTE WHATSAPP */
+  .wa-float{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));
+    z-index:80;width:58px;height:58px;border-radius:17px;background:#25D366;display:grid;place-items:center;
+    box-shadow:0 10px 26px rgba(37,211,102,.42);transition:transform .2s}
+  .wa-float:hover{transform:translateY(-3px) scale(1.04)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  .badge-demo{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 80px);z-index:70;
+    background:var(--azul-noite);color:#fff;font-family:var(--ff-titulo);font-weight:500;font-size:.72rem;
+    padding:6px 15px;border-radius:999px;box-shadow:var(--shadow);opacity:.94;display:flex;align-items:center;gap:7px}
+  .badge-demo svg{width:14px;height:14px;stroke:var(--ciano)}
+</style>
+
+<!-- ===== SPRITE DE ÍCONES (estilo Lucide) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-snow" viewBox="0 0 24 24"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.94 14.06A2 2 0 0 0 8.5 12.63l-5.14-1.32a.5.5 0 0 1 0-.96L8.5 9.03a2 2 0 0 0 1.44-1.43l1.32-5.14a.5.5 0 0 1 .96 0l1.32 5.14a2 2 0 0 0 1.43 1.43l5.14 1.32a.5.5 0 0 1 0 .96l-5.14 1.32a2 2 0 0 0-1.43 1.43l-1.32 5.14a.5.5 0 0 1-.96 0z"/><path d="M19 3v4"/><path d="M21 5h-4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-vent" viewBox="0 0 24 24"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H6"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/></symbol>
+  <symbol id="i-calcheck" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.52 2.3a.53.53 0 0 1 .96 0l2.3 4.67a2.1 2.1 0 0 0 1.6 1.16l5.17.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0l-4.62 2.43a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.77a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.24 0-2 .76-2 2v6c0 1.24.76 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .33-1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.24 0-2 .76-2 2v6c0 1.24.76 2 2 2h.5c.5 0 1 0 1 1v1c0 1-1 2-2 2s-1 .33-1 1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.519 5.263l-.999 3.648 3.969-1.012zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.017-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></symbol>
+</svg>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand" aria-label="DarcTem Ar-Condicionado">
+      <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg></span>
+      <span><b>Darc<i>Tem</i></b><small>Ar-Condicionado</small></span>
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-cta nav-cta" href="https://wa.me/5519999777253?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicite seu orçamento</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <svg class="ic" style="width:26px;height:26px" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+  <div class="wrap mobile-menu" id="mobileMenu">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/5519999777253?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener" style="color:var(--azul-medio)">Solicite seu orçamento →</a>
+  </div>
+</header>
+
+<div class="badge-demo"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg>Prévia • placeholders no lugar das fotos reais</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag"><svg aria-hidden="true"><use href="#i-snow"/></svg>Climatização profissional em Piracicaba e região</span>
+      <h1>Seu conforto é a <em>nossa prioridade.</em></h1>
+      <p class="sub">Instalação, manutenção e higienização de ar-condicionado com atendimento ágil, organizado e de confiança — soluções completas em climatização para sua casa ou empresa.</p>
+      <div class="hero-actions">
+        <a class="btn btn-cta" href="https://wa.me/5519999777253?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicite seu orçamento<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="hero-meta">
+        <div><svg aria-hidden="true"><use href="#i-pin"/></svg>Piracicaba e região</div>
+        <div><svg aria-hidden="true"><use href="#i-vent"/></svg>Instalação &amp; manutenção</div>
+        <div><svg aria-hidden="true"><use href="#i-shield"/></svg>Serviço de confiança</div>
+      </div>
+    </div>
+    <div class="ph hero-photo">
+      <div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><span>FOTO DE CAPA</span><small>Proprietário ao lado do veículo com a marca DarcTem<br>/assets/hero-proprietario.jpg</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section id="diferenciais">
+  <div class="wrap">
+    <span class="eyebrow">Por que a DarcTem</span>
+    <h2 class="sec-title">Diferenciais que fazem a diferença</h2>
+    <p class="sec-intro">Trabalho organizado, pontual e com cuidado do início ao fim — do planejamento à limpeza do ambiente após o serviço.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Pontualidade</h3><p>Atendimento no horário combinado e serviço executado com agilidade.</p></div>
+      <div class="feat"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div><h3>Soluções práticas</h3><p>Diagnóstico certeiro e a melhor solução para cada necessidade.</p></div>
+      <div class="feat"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></div><h3>Cuidado e limpeza</h3><p>Proteção dos móveis e ambiente organizado ao final do trabalho.</p></div>
+      <div class="feat"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Confiança</h3><p>Profissionalismo e transparência em cada etapa do atendimento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="ph sobre-photo">
+      <div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><span>FOTO DO PROPRIETÁRIO</span><small>/assets/proprietario.jpg</small></div>
+    </div>
+    <div>
+      <span class="eyebrow">Sobre a DarcTem</span>
+      <h2 class="sec-title">Experiência e compromisso em climatização</h2>
+      <p class="sec-intro" style="margin-top:18px">
+        A DarcTem é especializada em soluções de climatização, oferecendo serviços de manutenção preventiva, corretiva e instalação de sistemas de ar-condicionado para residências e comércios. Com uma equipe técnica qualificada e compromisso com a excelência, garantimos eficiência, conforto e segurança em cada projeto. Atuamos com as principais marcas do mercado, sempre focados em oferecer atendimento ágil, personalizado e de alta qualidade.
+      </p>
+      <div class="mvv">
+        <div class="card"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><div><h4>Missão</h4><p>Oferecer soluções de climatização com excelência, proporcionando conforto, saúde e bem-estar aos nossos clientes, superando expectativas através de serviços especializados.</p></div></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></div><div><h4>Visão</h4><p>Ser líder no segmento de climatização e refrigeração na região.</p></div></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></div><div><h4>Valores</h4><p>Trabalhamos com a verdade e responsabilidade, respeitando o investimento de nossos clientes.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section id="servicos">
+  <div class="wrap">
+    <span class="eyebrow">Nossos serviços</span>
+    <h2 class="sec-title">Soluções completas em climatização</h2>
+    <p class="sec-intro">Cada serviço com descrição, benefícios e indicação de quando é recomendado.</p>
+    <div class="serv-grid">
+      <article class="serv">
+        <div class="serv-img"><div class="ph"><div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><small>/assets/serv-instalacao.jpg</small></div></div><div class="serv-ic"><svg class="ic" aria-hidden="true"><use href="#i-vent"/></svg></div></div>
+        <div class="serv-body">
+          <h3>Instalação de ar-condicionado</h3>
+          <p>Instalação completa e segura de equipamentos residenciais e comerciais.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Dimensionamento correto</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Acabamento organizado</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Teste de funcionamento</li></ul>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><div class="ph"><div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><small>/assets/serv-preventiva.jpg</small></div></div><div class="serv-ic"><svg class="ic" aria-hidden="true"><use href="#i-calcheck"/></svg></div></div>
+        <div class="serv-body">
+          <h3>Manutenção preventiva</h3>
+          <p>Revisões periódicas que prolongam a vida útil e evitam falhas.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Mais eficiência e economia</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Prevenção de defeitos</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Ar mais saudável</li></ul>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><div class="ph"><div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><small>/assets/serv-corretiva.jpg</small></div></div><div class="serv-ic"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></div></div>
+        <div class="serv-body">
+          <h3>Manutenção corretiva</h3>
+          <p>Diagnóstico e reparo de equipamentos que apresentam defeito.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Identificação da causa</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Reparo com qualidade</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Retorno ao funcionamento</li></ul>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><div class="ph"><div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><small>/assets/serv-higienizacao.jpg</small></div></div><div class="serv-ic"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg></div></div>
+        <div class="serv-body">
+          <h3>Higienização</h3>
+          <p>Limpeza profunda que elimina sujeira, fungos e odores do aparelho.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Ar mais puro</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Menos alergias</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Melhor desempenho</li></ul>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><div class="ph"><div class="ph-in"><svg aria-hidden="true"><use href="#i-img"/></svg><small>/assets/serv-diagnostico.jpg</small></div></div><div class="serv-ic"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></div></div>
+        <div class="serv-body">
+          <h3>Diagnóstico técnico</h3>
+          <p>Avaliação especializada para identificar o melhor encaminhamento.</p>
+          <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Análise detalhada</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Orientação transparente</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Melhor solução indicada</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVALIAÇÕES ============ -->
+<section class="aval" id="avaliacoes">
+  <div class="wrap">
+    <span class="eyebrow">Depoimentos</span>
+    <h2 class="sec-title">A confiança dos nossos clientes é o que nos move.</h2>
+    <div class="carousel">
+      <div class="track" id="track">
+        <div class="depo">
+          <div class="quote"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg></div>
+          <div class="stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <p class="txt">Soluções práticas, serviço de excelente qualidade, organizado, pontual. A empresa que deu todas as soluções para os enormes problemas que tinha, na minha instalação nova, prédio e máquinas novas.</p>
+          <div class="who"><span class="av">D</span><span><b>Denilson</b><small>Cliente DarcTem</small></span></div>
+        </div>
+        <div class="depo">
+          <div class="quote"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg></div>
+          <div class="stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <p class="txt clamp" id="depo-kat">Contratei os serviços dessa empresa para a manutenção do meu ar-condicionado e fiquei extremamente satisfeita com o resultado. Desde o início, a equipe demonstrou profissionalismo e atenção aos detalhes. Um ponto que me chamou muita atenção foi o cuidado com os móveis e o ambiente ao redor: cobriram tudo antes de iniciar o serviço e, ao final, deixaram tudo limpo e organizado, como se nada tivesse acontecido. É raro encontrar empresas que se preocupam tanto com o bem-estar do cliente e com a preservação do ambiente onde trabalham. Além disso, o serviço foi rápido, eficiente e com explicações claras sobre o que estava sendo feito. Recomendo e, com certeza, voltarei a contratar quando precisar!</p>
+          <button class="mais" data-target="depo-kat">Ler mais</button>
+          <div class="who"><span class="av">K</span><span><b>Katerine</b><small>Cliente DarcTem</small></span></div>
+        </div>
+        <div class="depo">
+          <div class="quote"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg></div>
+          <div class="stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <p class="txt">Recomendo 100% a DarcTem Ar Condicionado! O serviço foi excelente e a equipe é extremamente prestativa. Um agradecimento especial ao Felipe, que demonstrou grande conhecimento e foi fundamental ao propor a melhor solução para minha necessidade. Profissionalismo e eficiência de ponta!</p>
+          <div class="who"><span class="av">T</span><span><b>Thiago</b><small>Cliente DarcTem</small></span></div>
+        </div>
+      </div>
+      <div class="car-ctrl">
+        <button id="prev" aria-label="Anterior"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+        <button id="next" aria-label="Próximo"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section id="contato">
+  <div class="wrap">
+    <span class="eyebrow">Contato</span>
+    <h2 class="sec-title">Vamos cuidar do seu conforto?</h2>
+    <p class="sec-intro">Solicite seu orçamento pelo formulário ou fale direto no WhatsApp. Atendimento em Piracicaba e região.</p>
+    <div class="contato-grid">
+      <div class="contato-info">
+        <div class="info-item"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></div><div><h4>WhatsApp / Telefone</h4><p>(19) 99977-7253</p></div></div>
+        <div class="info-item"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></div><div><h4>Área de atendimento</h4><p>Piracicaba e região</p></div></div>
+        <div class="info-item"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></div><div><h4>Atendimento</h4><p>Segunda a sexta, das 08h às 17h</p></div></div>
+        <a class="info-item" href="https://instagram.com/darctem_arcondicionado" target="_blank" rel="noopener"><div class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg></div><div><h4>Instagram</h4><p>@darctem_arcondicionado</p></div></a>
+      </div>
+      <div class="wa-box" style="display:flex;flex-direction:column;justify-content:center;gap:18px;padding:44px 40px">
+        <div>
+          <h4 style="font-size:1.45rem">Fale com a nossa equipe</h4>
+          <p style="margin:10px 0 0">Atendimento ágil e sem compromisso pelo WhatsApp. Tire suas dúvidas e solicite seu orçamento com a DarcTem.</p>
+        </div>
+        <a class="btn btn-cta" href="https://wa.me/5519999777253?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg></span>
+          <span><b>Darc<i>Tem</i></b><small>Ar-Condicionado</small></span>
+        </div>
+        <span class="lead">Seu conforto é a nossa prioridade. Soluções completas em climatização em Piracicaba e região.</span>
+      </div>
+      <div class="fcol">
+        <h5>Navegação</h5>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="fcol">
+        <h5>Contato</h5>
+        <p><svg aria-hidden="true"><use href="#i-phone"/></svg>(19) 99977-7253</p>
+        <p><svg aria-hidden="true"><use href="#i-pin"/></svg>Piracicaba e região</p>
+        <p><svg aria-hidden="true"><use href="#i-clock"/></svg>Seg a Sex, 08h às 17h</p>
+        <a href="https://instagram.com/darctem_arcondicionado" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>@darctem_arcondicionado</a>
+        <a href="https://wa.me/5519999777253?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="ano"></span> DarcTem Ar-Condicionado. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<!-- FLUTUANTE -->
+<a class="wa-float" href="https://wa.me/5519999777253?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); });
+  });
+
+  document.querySelectorAll('.mais').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      var clamped = el.classList.toggle('clamp');
+      btn.textContent = clamped ? 'Ler mais' : 'Ler menos';
+    });
+  });
+
+  var track = document.getElementById('track');
+  function step(){ var c = track.querySelector('.depo'); return c ? c.getBoundingClientRect().width + 22 : 320; }
+  document.getElementById('next').addEventListener('click', function(){ track.scrollBy({left: step(), behavior:'smooth'}); });
+  document.getElementById('prev').addEventListener('click', function(){ track.scrollBy({left: -step(), behavior:'smooth'}); });
+</script>

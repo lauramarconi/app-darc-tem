@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ===== Tokens semânticos mapeados ao Brand Kit DarcTem ===== */
+    --background: 0 0% 100%; /* Branco */
+    --foreground: 0 0% 10%; /* Preto grafite #1A1A1A */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --primary: 191 100% 41%; /* Ciano #00ACD3 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 197 100% 33%; /* Azul médio #0077A8 */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 205 100% 12%; /* Azul noite #00253F */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 191 72% 94%; /* Azul gelo #E6F7FB */
+    --muted-foreground: 0 0% 28%; /* Grafite #2D2D2D p/ texto corrido */
+
+    --border: 205 25% 88%;
+    --input: 205 25% 88%;
+    --ring: 191 100% 41%;
+
+    --radius: 0.9rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* compensa a navbar fixa ao navegar por âncoras */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tightish;
+    text-wrap: balance;
+  }
+
+  /* foco visível acessível em toda a navegação por teclado */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary));
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Estado inicial dos elementos revelados na rolagem */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respeita quem prefere menos movimento: sem reveal, sem scroll suave */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
